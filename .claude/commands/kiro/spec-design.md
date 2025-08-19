@@ -82,9 +82,9 @@ Create design.md in the language specified in spec.json (check `@.kiro/specs/$AR
 
 ### Design Component Traceability
 Each design component addresses specific requirements:
-- **[Component 1]** → REQ-X.X: [EARS requirement reference]
-- **[Component 2]** → REQ-Y.Y: [EARS requirement reference]
-- **[Integration Layer]** → REQ-Z.Z: [EARS requirement reference]
+- **[Component 1]** → X.X: [EARS requirement reference]
+- **[Component 2]** → Y.Y: [EARS requirement reference]
+- **[Integration Layer]** → Z.Z: [EARS requirement reference]
 
 ### User Story Coverage
 [Ensure all user stories from requirements.md are addressed]
