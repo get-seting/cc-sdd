@@ -1,11 +1,13 @@
 <meta>
 description: Create comprehensive technical design for a specification  
-argument-hint: <feature-name> [-y]
+argument-hint: [feature-name] [-y]
 </meta>
 
 # Technical Design
 
-Generate a **technical design document** for feature **<feature-name>**.
+Generate a **technical design document** for feature **[feature-name]**.
+
+**CRITICAL**: Generate COMPLETE content without abbreviations, placeholders ("...", "[details]"), or omissions. Continue until all sections are fully written.
 
 ## Task: Create Technical Design Document
 
@@ -24,7 +26,7 @@ Process Reminder: Reference discovery findings throughout Overview/Architecture/
     - **[o] Overwrite**: Generate completely new design document
     - **[m] Merge**: Generate new design document using existing content as reference context  
     - **[c] Cancel**: Stop execution for manual review
-- **Context Loading**: Read `.kiro/specs/<feature-name>/requirements.md`, core steering documents, and existing design.md (if merge mode)
+- **Context Loading**: Read `.kiro/specs/[feature-name]/requirements.md`, core steering documents, and existing design.md (if merge mode)
 
 ### 2. Discovery & Analysis Phase
 
@@ -88,6 +90,7 @@ Process Reminder: Reference discovery findings throughout Overview/Architecture/
 ## Design Document Structure & Guidelines
 
 ### Core Principles
+- **Complete output**: Write all sections fully - never abbreviate or use ellipsis
 - **Review-optimized structure**: Critical technical decisions prominently placed to prevent oversight
 - **Contextual relevance**: Include sections only when applicable to project type and scope
 - **Visual-first design**: Essential Mermaid diagrams for architecture and data flow
@@ -344,6 +347,8 @@ Error tracking, logging, and health monitoring implementation.
 - Exclude all styling elements (no style definitions, classDef, fill colors)
 - Avoid visual customization (backgrounds, custom CSS)
 - Example: `graph TB` → `A[Login] --> B[Dashboard]` → `B --> C[Settings]`
+- Use simple alphanumeric labels for nodes/participants; avoid parentheses, commas, slashes, quotes, and other special characters in labels.
+- Prefer short labels without punctuation, e.g., write "Nextjs React TS" instead of "Next.js (React, TypeScript)".
 
 ### Quality Checklist
 - [ ] Requirements covered with traceability
@@ -355,8 +360,8 @@ Error tracking, logging, and health monitoring implementation.
 - [ ] Integration with existing system explained
 
 ### 3. Design Document Generation & Metadata Update
-- Generate complete design document following structure guidelines
-- Update `.kiro/specs/<feature-name>/spec.json`:
+- Generate complete design document following structure guidelines (no omissions or placeholders)
+- Update `.kiro/specs/[feature-name]/spec.json`:
 ```json
 {
   "phase": "design-generated", 
@@ -373,13 +378,16 @@ Final Reminder: Do not skip discovery.
 
 ### Actionable Messages
 If requirements are not approved and no `-y` flag:
-- **Error Message**: "Requirements must be approved before generating design. Run `/kiro/spec-requirements <feature-name>` to review requirements, then run `/kiro/spec-design <feature-name> -y` to proceed."
-- **Alternative**: "Or run `/kiro/spec-design <feature-name> -y` to auto-approve requirements and generate design."
+- **Error Message**: "Requirements must be approved before generating design. Run `/kiro/spec-requirements [feature-name]` to review requirements, then run `/kiro/spec-design [feature-name] -y` to proceed."
+- **Alternative**: "Or run `/kiro/spec-design [feature-name] -y` to auto-approve requirements and generate design."
 
 ### Conversation Guidance
 After generation:
 - Guide user to review design narrative and visualizations
 - Suggest specific diagram additions if needed
-- Direct to run `/kiro/spec-tasks <feature-name> -y` when approved
+- Direct to run `/kiro/spec-tasks [feature-name] -y` when approved
 
-Create design document that tells complete story through clear narrative, structured components, and effective visualizations. think deeply
+Create design document that tells complete story through clear narrative, structured components, and effective visualizations.
+
+**BEFORE FINISHING**: Verify all sections are complete, no placeholders used, and spec.json is updated. 
+think deeply
